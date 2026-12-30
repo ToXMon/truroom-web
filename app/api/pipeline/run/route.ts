@@ -5,6 +5,7 @@ import { NextResponse } from 'next/server';
 import { editImage, chatJSON, surplusConfigured } from '@/lib/surplus';
 import { ssimOutsideMask, changedPixelCount, Rect } from '@/lib/ssim';
 import { logTriple } from '@/lib/ledger';
+import { guarded, GuardError } from '@/lib/guard';
 import { STYLES, LAYERS, StyleId, LayerId } from '@/lib/vocab';
 import { criticSystemPrompt, styleClassifierSystemPrompt, judgeSystemPrompt, AGENT_VERSIONS } from '@/lib/prompts';
 import { promises as fs } from 'fs';
@@ -16,6 +17,17 @@ type EditRow = { layer: LayerId; result: string; rect: Rect };
 const MAX_IMAGES = 4;
 
 export async function POST(req: Request) {
+  try {
+    // Unconfigured environments answer without spending a slot.
+    if (!surplusConfigured()) return await run(req);
+    return await guarded(req, () => run(req));
+  } catch (e) {
+    if (e instanceof GuardError) return NextResponse.json({ ok: false, error: e.message }, { status: e.status });
+    throw e;
+  }
+}
+
+async function run(req: Request): Promise<Response> {
   const body = await req.json().catch(() => null);
   if (!body) return NextResponse.json({ error: 'Bad request body' }, { status: 400 });
   const images: string[] = Array.isArray(body.images) ? body.images : [];

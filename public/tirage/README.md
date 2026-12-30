@@ -19,9 +19,10 @@ claim "nothing else changed": these are mocks, not output from the real render p
 - `hero/before-after.mp4`, the turntables and the film have no label baked in.
 - The sofa swings through a front arc. Its back is incomplete, so do not orbit it fully.
 - The 3D room was checked along the rendered camera path only. Keep the viewer camera near that range.
-  It has not been opened in a web viewer yet.
+  `components/Tour.tsx` loads it with PlayCanvas and limits the camera (checked in headless Chrome).
 - With the 3D file, total media is above the ~10 MB target. Load it only when the visitor reaches that section.
 - Tools: stills from an image model, cards composed in code (Fraunces, Instrument Sans), morph loop from LTX-2.5
   (free for commercial use under $10M annual revenue), room from Mundus (approval as stated by the owner,
   2026-12-30), sofa and table from Idol.
 - Not included: brand icon and cover art.
+- `sample/` holds the watermarked seeded renders the landing serves; `*-800.webp` and `*-thumb.webp` are small copies.

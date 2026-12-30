@@ -1,6 +1,6 @@
 import PipelineClient from '@/components/PipelineClient';
 
-export const metadata = { title: 'TrueRoom - pipeline POC' };
+export const metadata = { title: 'Tirage - pipeline POC' };
 
 export default function PipelinePage() {
   return (

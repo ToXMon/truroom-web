@@ -1,7 +1,7 @@
-# TrueRoom web v1
+# Tirage web v1
 
 The shell stays yours: pick one of six styles, render the change, and prove
-nothing else changed. Web app for TrueRoom (BLD-34), built to the binding AI
+nothing else changed. Web app for Tirage (BLD-34), built to the binding AI
 spec in `ToxMon/ai-orchestrator` (`cursor-briefs/assets/truroom-ai-spec.md`)
 and the locked design system (`cursor-briefs/assets/truroom-design-system.md`).
 
@@ -39,8 +39,18 @@ human keep/toss) for the v2 distill loop (trigger: >= 500 accepted renders).
 - `npm run curator:nightly` - dataset curator: validates triples, quarantines
   malformed rows, exports accepted JSONL to `data/exports/`, logs count + keep rate.
 
-## Deploy
+## Landing page
 
-Target: Akash, one nginx container (same pattern as ProofPitch), $0 free-tier
-budget. Deploy waits on the Akash payment method being on file; `npm run build`
-is the deployable artifact in the meantime.
+`/` is demo-first: before/after hero, four sample rooms, a walkable 3D room, finishes, pull card, turntables, waitlist.
+Media is in `public/tirage/` (map in its README). All of it is AI-generated: keep the "AI-generated demo room" labels.
+
+## Deploy (any Node 20+ host)
+
+`npm ci && npm run build && npm start` (port 3000), or build the `Dockerfile`.
+
+- **The waitlist and render logs are files in `data/`.** Use a host with a persistent disk. On serverless hosts
+  (Vercel, Netlify) they are lost, so move the waitlist to a database first.
+- Run one instance. The spend guard keeps its counts in memory.
+- Set `NEXT_PUBLIC_SITE_URL` before building so link previews resolve.
+- Leave `SAMPLE_LIVE` empty until the shell gate has been checked against your edit model.
+- Not built yet: signup to save renders (Neon Auth).

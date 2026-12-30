@@ -23,5 +23,6 @@ export type Triple = {
   human_action: 'kept' | 'tossed' | 're-run' | 'pending'; cost_usd?: number;
 };
 export const logTriple = (t: Triple) => appendJSONL('renders.jsonl', t);
+export const logSample = (row: Record<string, unknown>) => appendJSONL('sample-renders.jsonl', { kind: 'sample', ...row });
 export const readTriples = () => readJSONL('renders.jsonl');
 export const readWaitlist = () => readJSONL('waitlist.jsonl');

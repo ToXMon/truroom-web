@@ -14,7 +14,7 @@ export default function Pro() {
       <p className="meta" style={{ marginTop: 24 }}>
         Preview seats open with v1. Join the general list and mark it, or write to us.
       </p>
-      <p style={{ marginTop: 32 }}><Link href="/" className="link-underline">Back to TrueRoom</Link></p>
+      <p style={{ marginTop: 32 }}><Link href="/" className="link-underline">Back to Tirage</Link></p>
     </main>
   );
 }
